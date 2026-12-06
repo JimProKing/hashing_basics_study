@@ -9,17 +9,17 @@ DAY 01에서는 SHA-256에 `hello`와 `hellp`를 넣고 지문이 완전히 달�
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/7PsZTSxo76RTDjxCrsAqSE)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/01_hashing_basics
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/hashing_basics_study
 - 책: 《리얼월드 암호학》 2장 해시 함수
 - 소요 시간: 약 50분 (1-8은 선택)
 
-![해시 함수 기초 실습지 표제](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/title.png)
+![해시 함수 기초 실습지 표제](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/title.png)
 
 ## 커닝 페이퍼
 
 계산하는 내내 펴 두는 표다. 실습지 맨 위에 있다.
 
-![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/cheatsheet.png)
+![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/cheatsheet.png)
 
 ## Part A. 나쁜 지문: XOR 체크섬
 
@@ -27,15 +27,15 @@ DAY 01에서는 SHA-256에 `hello`와 `hellp`를 넣고 지문이 완전히 달�
 
 ### 1-1. 글자를 숫자로 바꾼다 `[직접 조작]`
 
-![공정 1-1: 글자를 숫자로 바꾼다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-1.png)
+![공정 1-1: 글자를 숫자로 바꾼다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-1.png)
 
 ### 1-2. XOR 체크섬을 계산한다 `[직접 조작]`
 
-![공정 1-2: XOR 체크섬을 계산한다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-2.png)
+![공정 1-2: XOR 체크섬을 계산한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-2.png)
 
 ### 1-3. 체크섬을 깨 본다 `[공격자 역할]`
 
-![공정 1-3: 체크섬을 깨 본다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-3.png)
+![공정 1-3: 체크섬을 깨 본다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-3.png)
 
 > **왜:** XOR만으로는 순서가 사라지고, 입력의 변화가 출력에 그대로 비친다. 지문에는 **뒤섞기**가 필요하다.
 
@@ -45,29 +45,29 @@ S-box와 섞기를 넣은 8비트 해시를 손으로 끝까지 돌린다. 구�
 
 ### 1-4. 재료를 늘어놓는다 `[직접 조작]`
 
-![공정 1-4: 재료를 늘어놓는다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-4.png)
+![공정 1-4: 재료를 늘어놓는다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-4.png)
 
 > **왜:** 길이를 마지막에 넣는 것은 SHA-256의 패딩과 같은 장치다. 02 모듈의 길이 확장 공격에서 이 블록이 다시 나온다.
 
 ### 1-5. 첫 블록을 압축한다 `[직접 조작]`
 
-![공정 1-5: 첫 블록을 압축한다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-5.png)
+![공정 1-5: 첫 블록을 압축한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-5.png)
 
 > **왜:** ②~⑤가 뒤섞기 2라운드, ⑥이 되돌리기를 막는 장치(입력 상태를 다시 더함)다.
 
 ### 1-6. 나머지 블록을 이어서 압축한다 `[직접 조작]`
 
-![공정 1-6: 나머지 블록을 이어서 압축한다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-6.png)
+![공정 1-6: 나머지 블록을 이어서 압축한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-6.png)
 
 ### 1-7. 눈사태 효과를 확인한다 `[직접 조작]`
 
-![공정 1-7: 눈사태 효과를 확인한다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-7.png)
+![공정 1-7: 눈사태 효과를 확인한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-7.png)
 
 > **왜:** 좋은 해시는 입력 1비트가 바뀌면 출력 비트의 절반쯤이 바뀐다. TH8도 모든 1비트 변화에 대해 평균 4.0비트(8비트의 절반)가 바뀐다.
 
 ### 1-8. 순서를 바꾸면 지문이 달라지는지 본다 (선택) `[직접 조작]`
 
-![공정 1-8: 순서를 바꾸면 지문이 달라지는지 본다 (선택)](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-8.png)
+![공정 1-8: 순서를 바꾸면 지문이 달라지는지 본다 (선택)](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-8.png)
 
 ## Part C. 8비트 지문의 한계
 
@@ -75,7 +75,7 @@ S-box와 섞기를 넣은 8비트 해시를 손으로 끝까지 돌린다. 구�
 
 ### 1-9. CAT과 지문이 같은 단어를 확인한다 `[공격자 역할]`
 
-![공정 1-9: CAT과 지문이 같은 단어를 확인한다](https://raw.githubusercontent.com/JimProKing/01_hashing_basics/main/img/step_1-9.png)
+![공정 1-9: CAT과 지문이 같은 단어를 확인한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-9.png)
 
 > **왜:** 지문이 8비트면 가능한 값이 256개뿐이다. 영어 대문자 3글자 17,576개 중 CAT과 지문이 같은 것이 220개나 있다(17,576 ÷ 256 ≈ 69). 아무 두 입력의 충돌은 더 쉽다. 약 2^(8/2) = 16개만 해시해 보면 겹치는 쌍이 나오기 시작한다(생일 역설). SHA-256은 이 숫자가 2^128이다.
 
@@ -208,4 +208,4 @@ S-box와 섞기를 넣은 8비트 해시를 손으로 끝까지 돌린다. 구�
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/7PsZTSxo76RTDjxCrsAqSE)
-- 실습지와 설명서 원본: https://github.com/JimProKing/01_hashing_basics
+- 실습지와 설명서 원본: https://github.com/JimProKing/hashing_basics_study
