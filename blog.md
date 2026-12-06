@@ -9,7 +9,8 @@ DAY 01에서는 SHA-256에 `hello`와 `hellp`를 넣고 지문이 완전히 달�
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/7PsZTSxo76RTDjxCrsAqSE)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/hashing_basics_study
+- **[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/hashing_basics_study/blob/main/practice.ipynb)** (손으로 푼 값을 코드로 확인)
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`, 노트북 `practice.ipynb`): https://github.com/JimProKing/hashing_basics_study
 - 책: 《리얼월드 암호학》 2장 해시 함수
 - 소요 시간: 약 50분 (1-8은 선택)
 
@@ -77,7 +78,24 @@ S-box와 섞기를 넣은 8비트 해시를 손으로 끝까지 돌린다. 구�
 
 ![공정 1-9: CAT과 지문이 같은 단어를 확인한다](https://raw.githubusercontent.com/JimProKing/hashing_basics_study/main/img/step_1-9.png)
 
-> **왜:** 지문이 8비트면 가능한 값이 256개뿐이다. 영어 대문자 3글자 17,576개 중 CAT과 지문이 같은 것이 220개나 있다(17,576 ÷ 256 ≈ 69). 아무 두 입력의 충돌은 더 쉽다. 약 2^(8/2) = 16개만 해시해 보면 겹치는 쌍이 나오기 시작한다(생일 역설). SHA-256은 이 숫자가 2^128이다.
+> **왜:** 지문이 8비트면 가능한 값이 256개뿐이다. 영어 대문자 3글자 17,576개 중 CAT과 지문이 같은 것이 220개나 있다. 값이 고르게 퍼지는 해시라면 17,576 ÷ 256 ≈ 69개인데, 2라운드짜리 장난감은 고르지 못해 `F4`에 더 몰린다. 아무 두 입력의 충돌은 더 쉽다. 약 2^(8/2) = 16개만 해시해 보면 겹치는 쌍이 나오기 시작한다(생일 역설). SHA-256은 이 숫자가 2^128이다.
+
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/hashing_basics_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/hashing_basics_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 장난감 해시 TH8 정의
+- 1. XOR 체크섬 (공정 1-1 ~ 1-3)
+- 2. TH8을 한 줄씩 (공정 1-4 ~ 1-6)
+- 3. 눈사태 효과 (공정 1-7, 1-8)
+- 4. 충돌 찾기 (공정 1-9)
+- 5. 진짜와 비교: SHA-256
+- 6. 직접 해 보기
 
 ## 장난감과 진짜의 차이
 
@@ -208,4 +226,5 @@ S-box와 섞기를 넣은 8비트 해시를 손으로 끝까지 돌린다. 구�
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/7PsZTSxo76RTDjxCrsAqSE)
-- 실습지와 설명서 원본: https://github.com/JimProKing/hashing_basics_study
+- 검산 노트북: [Colab에서 실행](https://colab.research.google.com/github/JimProKing/hashing_basics_study/blob/main/practice.ipynb)
+- 실습지, 설명서, 노트북 원본: https://github.com/JimProKing/hashing_basics_study
